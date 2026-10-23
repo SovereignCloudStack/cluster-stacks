@@ -72,7 +72,16 @@ spec:
               exit 0
             fi
 
-            cat "${dir}/kube-proxy-config.yaml" >> "${kubeadm_file}"
+            # The Docker provider already adds a KubeProxyConfiguration to the kubeadm file and kubeadm rejects a
+            # second document of the same kind. Add the setting to the existing one, and only once (the bootstrap
+            # script may run again after a failed attempt).
+            if grep -q '^metricsBindAddress:' "${kubeadm_file}"; then
+              :
+            elif grep -q '^kind: KubeProxyConfiguration' "${kubeadm_file}"; then
+              sed -i '/^kind: KubeProxyConfiguration/a metricsBindAddress: "0.0.0.0:10249"' "${kubeadm_file}"
+            else
+              cat "${dir}/kube-proxy-config.yaml" >> "${kubeadm_file}"
+            fi
             rm "${dir}/kube-proxy-config.yaml"
 
             echo success > /tmp/kube-proxy-patch
