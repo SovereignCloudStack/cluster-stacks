@@ -132,7 +132,7 @@ spec:
     classNamespace: $CLUSTERSTACK_NAMESPACE
     controlPlane:
       replicas: 1
-    version: v1.35.5
+    version: v1.35.11
     workers:
       machineDeployments:
         - class: default-worker
