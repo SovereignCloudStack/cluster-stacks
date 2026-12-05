@@ -89,8 +89,10 @@ spec:
             KUBELET=$(type -p kubelet)
             if pidof $KUBELET; then exit 0; fi
             cd /etc/kubernetes
-            while test $retry -le 20; do
+            while test $retry -le 16; do
+              # Quadratic backoff (wait 22 mins overall)
               sleep $((RANDOM/4096+retry*retry+1))
+              echo "Retry kubadm join ... (attempt $retry/16)"
               for name in manifests/kube-controller-manager.yaml manifests/kube-scheduler.yaml manifests/kube-apiserver.yaml bootstrap-kubelet.conf; do mv $name $name.old || true; done
               kubeadm join --config /run/kubeadm/kubeadm-join-config.yaml  && echo success > /run/cluster-api/bootstrap-success.complete
               let retry+=1
