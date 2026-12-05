@@ -96,6 +96,9 @@ spec:
               echo "[pre-join] waiting… ($i/30) ${VIPPORT}"
               sleep 4
             done
+            # Do another connection to allow the LB to stabilize
+            sleep 4
+            curl -ks --max-time 5 "https://${VIPPORT}/healthz"
           owner: root:root
           permissions: "0755"
           path: /etc/kube-wait-kubeapi.sh
