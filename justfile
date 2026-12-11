@@ -84,6 +84,10 @@ generate-cluster *args:
 generate-image-manifests *args:
     @if [[ "${1:-}" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then set -- --version "$@"; fi; ./hack/generate-image-manifests.sh "$@"
 
+# Generate the OpenStack credentials of a namespace from a clouds.yaml (e.g. `just generate-credentials --clouds-yaml clouds.yaml --namespace my-tenant | kubectl apply -f -`)
+generate-credentials *args:
+    ./hack/generate-credentials.sh "$@"
+
 # Convert the variables of a Cluster manifest from scs2 to scs (e.g. `just migrate-cluster cluster.yaml`)
 migrate-cluster *args:
     ./hack/migrate-cluster.sh "$@"

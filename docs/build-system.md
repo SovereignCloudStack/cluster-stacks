@@ -58,6 +58,7 @@ Copy `.envrc.example` to `.envrc` (or export the variables, or put them into a `
 | `just add-version 1.37` | Scaffold a new Kubernetes minor version for all stacks that are not deprecated |
 | `just matrix` | Show the version matrix |
 | `just generate-resources 1.35` | Generate `ClusterStack` and `Cluster` manifests for testing |
+| `just generate-credentials --clouds-yaml clouds.yaml --namespace my-tenant` | Generate the OpenStack credential secrets and the `ClusterResourceSet` of a namespace from a `clouds.yaml` |
 | `just generate-image-manifests 1.35` | Generate ORC `Image` manifests (or `--format image-manager`) |
 | `just generate-image-manifests 1.35 --format image-manager` | Same in the format of the OpenStack image manager |
 | `just generate-docs` | Update the generated sections of the configuration docs, see below |

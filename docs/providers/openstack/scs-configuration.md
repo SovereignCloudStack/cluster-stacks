@@ -15,25 +15,27 @@ In addition to the [common prerequisites](../../quickstart.md#prerequisites):
 
 ```bash
 # 1. Management cluster
-# ClusterResourceSets are needed by the openstack-csp-helper chart in step 2
+# ClusterResourceSets deliver the credentials to the workload cluster (step 2)
 kind create cluster
 EXP_CLUSTER_RESOURCE_SET=true clusterctl init --infrastructure openstack
 
-# 2. Deploy credentials
+# 2. Deploy credentials: creates the namespace, the secret for the Cluster API provider and
+#    the secret for the workload cluster (delivered by a ClusterResourceSet)
 export CS_NAMESPACE=my-tenant
-helm upgrade -i csp-helper-${CS_NAMESPACE} \
-  -n ${CS_NAMESPACE} --create-namespace \
-  https://github.com/SovereignCloudStack/openstack-csp-helper/releases/latest/download/openstack-csp-helper.tgz \
-  -f path/to/clouds.yaml
+just generate-credentials --clouds-yaml path/to/clouds.yaml --namespace ${CS_NAMESPACE} | kubectl apply -f -
 
 # 3. Build, publish, install CSO, and apply the ClusterStack
 just dev 1.36 --install-cso | kubectl apply -f -
 kubectl get clusterclass -w
 
 # 4. Create a workload cluster
-kubectl create namespace ${CS_NAMESPACE}
 just generate-resources 1.36 --cluster-only --namespace ${CS_NAMESPACE} | kubectl apply -f -
 ```
+
+The credentials are generated from the `clouds.yaml` without any helper chart. If the cloud in the `clouds.yaml`
+is not called `openstack`, pass `--cloud-name` and set the variable `identityRef.cloudName` of the cluster
+accordingly (`--secret-name` and `identityRef.name` for the name of the secret). A CA certificate of the
+OpenStack API is added with `--cacert ca.pem`. The output contains the credentials, do not commit it.
 
 For a production OCI registry instead of ttl.sh:
 
