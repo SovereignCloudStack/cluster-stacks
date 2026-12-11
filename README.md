@@ -12,7 +12,7 @@ Reference implementation of SCS Kubernetes-as-a-Service cluster stacks, built on
 
 # Create a management cluster and install CAPI + provider
 kind create cluster
-clusterctl init --infrastructure docker   # or: --infrastructure openstack
+clusterctl init --infrastructure docker   # or: EXP_CLUSTER_RESOURCE_SET=true clusterctl init --infrastructure openstack
 
 # Build, publish, install CSO, and apply the ClusterStack in one step
 export PROVIDER=docker CLUSTER_STACK=scs

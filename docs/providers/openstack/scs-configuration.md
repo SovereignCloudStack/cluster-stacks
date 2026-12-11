@@ -15,8 +15,9 @@ In addition to the [common prerequisites](../../quickstart.md#prerequisites):
 
 ```bash
 # 1. Management cluster
+# ClusterResourceSets are needed by the openstack-csp-helper chart in step 2
 kind create cluster
-clusterctl init --infrastructure openstack
+EXP_CLUSTER_RESOURCE_SET=true clusterctl init --infrastructure openstack
 
 # 2. Deploy credentials
 export CS_NAMESPACE=my-tenant
