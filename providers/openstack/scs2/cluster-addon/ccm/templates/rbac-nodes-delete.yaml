@@ -1,0 +1,49 @@
+{{- /*
+SCS overlay for kubernetes/cloud-provider-openstack#3225.
+
+The occm chart (>= at least 2.36.2 through 2.36.5) dropped the `delete`
+verb on `nodes` from the system:cloud-controller-manager ClusterRole,
+which breaks CloudNodeLifecycleController: CAPI relies on the CCM to
+remove nodes whose VMs are gone (notably during control-plane rolling
+upgrades), and orphaned NotReady nodes accumulate otherwise.
+
+Fixed upstream in #3228, released with occm chart 2.37.0.
+Remove this file and the `rbacNodesDelete` flag once the Chart.yaml
+dependency is bumped to >= 2.37.0.
+
+RBAC is additive, so a parallel ClusterRole/Binding grants the missing
+verb without conflicting with the subchart's own objects.
+*/}}
+{{- if .Values.rbacNodesDelete }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: system:cloud-controller-manager-nodes-delete
+  labels:
+    app.kubernetes.io/name: openstack-cloud-controller-manager
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app.kubernetes.io/part-of: scs-rbac-patch
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: system:cloud-controller-manager-nodes-delete
+  labels:
+    app.kubernetes.io/name: openstack-cloud-controller-manager
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app.kubernetes.io/part-of: scs-rbac-patch
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:cloud-controller-manager-nodes-delete
+subjects:
+  - kind: ServiceAccount
+    name: cloud-controller-manager
+    namespace: {{ .Release.Namespace }}
+{{- end }}
