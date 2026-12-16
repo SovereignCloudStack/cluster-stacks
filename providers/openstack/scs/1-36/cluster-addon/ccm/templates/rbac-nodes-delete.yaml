@@ -1,0 +1,23 @@
+# occm chart 2.36.x lacks `delete` on nodes (cloud-provider-openstack#3225).
+# Remove this file once the chart is >= 2.37.0.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: system:cloud-controller-manager-nodes-delete
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: system:cloud-controller-manager-nodes-delete
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:cloud-controller-manager-nodes-delete
+subjects:
+  - kind: ServiceAccount
+    name: cloud-controller-manager
+    namespace: {{ .Release.Namespace }}
