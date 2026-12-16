@@ -70,7 +70,7 @@ spec:
           type: boolean
           default: false
           example: false
-          description: "DisableAPIServerFloatingIP controls whether a floating IP should be attached to the API server."
+          description: "DisableAPIServerFloatingIP allows disabling the attachment of a floating IP to the API server."
     # Network variables
     - name: networkExternalID
       required: false
@@ -156,7 +156,7 @@ spec:
           type: string
           default: ""
           example: "3adf4e92-bb33-4e44-8ad3-afda9dfe8ec3"
-          description: "The server group to assign the control plane nodes to (can be used for anti-affinity)."
+          description: "The server group to assign the control plane nodes to (can be used for anti-affinity), must exist if used."
     - name: controlPlaneAvailabilityZones
       required: false
       schema:
@@ -203,7 +203,7 @@ spec:
           type: string
           default: ""
           example: "869fe071-1e56-46a9-9166-47c9f228e297"
-          description: "The server group to assign the worker nodes to."
+          description: "The server group to assign the worker nodes to, must exist beforehand."
     - name: workerAdditionalBlockDevices
       required: false
       schema:
