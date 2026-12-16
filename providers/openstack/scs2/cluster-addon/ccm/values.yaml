@@ -23,3 +23,8 @@ openstack-cloud-controller-manager:
   cloudConfig:
     global:
       use-clouds: true
+# Grant the CCM the `delete` verb on nodes, missing from the occm chart
+# since 2.36.2 (kubernetes/cloud-provider-openstack#3225, fixed in 2.37.0).
+# Set to false and delete templates/rbac-nodes-delete.yaml once the
+# dependency is bumped to >= 2.37.0.
+rbacNodesDelete: true
