@@ -128,11 +128,11 @@ spec:
       - "10.96.0.0/12"
   topology:
     variables:
-    class: openstack-scs2-1-33-$CLUSTERSTACK_VERSION
+    class: openstack-scs2-1-35-$CLUSTERSTACK_VERSION
     classNamespace: $CLUSTERSTACK_NAMESPACE
     controlPlane:
       replicas: 1
-    version: v1.35.11
+    version: v1.35.12
     workers:
       machineDeployments:
         - class: default-worker
