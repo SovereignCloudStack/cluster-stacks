@@ -105,6 +105,10 @@ images:
         url: https://nbg1.your-objectstorage.com/osism/openstack-k8s-capi-images/ubuntu-2404-kube-v1.36/ubuntu-2404-kube-v1.36.7.qcow2
         checksum: "sha256:d337361b376dcb17b2419206bf5de04f6ae272b493ceb382cb76f2e03533d825"
         build_date: 2026-11-27
+      - version: 'v1.36.8'
+        url: https://nbg1.your-objectstorage.com/osism/openstack-k8s-capi-images/ubuntu-2404-kube-v1.36/ubuntu-2404-kube-v1.36.8.qcow2
+        checksum: "sha256:dd4b6daa4660e509e459d22a051d63e88ebf63561e00d65b945eade04a8f48a1"
+        build_date: 2026-12-10
       - version: 'v1.37.1'
         url: https://nbg1.your-objectstorage.com/osism/openstack-k8s-capi-images/ubuntu-2604-kube-v1.37/ubuntu-2404-kube-v1.37.1.qcow2
         checksum: "sha256:5df3dc0f7bb58e39b584ba59cdbaef8828a6f5b7ebcb10c59a2d86e4d87adec8"
